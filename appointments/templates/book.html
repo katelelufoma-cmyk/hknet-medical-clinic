@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HKNET Medical Clinic - Book Appointment</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; padding: 30px 15px; margin: 0; }
+        .container { max-width: 520px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .clinic-header { text-align: center; border-bottom: 2px solid #28a745; padding-bottom: 15px; margin-bottom: 20px; }
+        .clinic-header h1 { margin: 0; color: #2c3e50; font-size: 24px; }
+        .clinic-header p { margin: 5px 0 0; color: #666; font-size: 14px; }
+        h2 { text-align: center; color: #2c3e50; font-size: 20px; margin-bottom: 10px; }
+        label { display: block; margin-top: 12px; font-weight: bold; color: #333; }
+        input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; font-size: 16px; margin-top: 20px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        .success { background-color: #d4edda; color: #155724; padding: 12px; border-radius: 4px; margin-bottom: 15px; text-align: center; }
+        .error { background-color: #f8d7da; color: #721c24; padding: 12px; border-radius: 4px; margin-bottom: 15px; text-align: center; }
+        .footer { margin-top: 25px; padding-top: 15px; border-top: 1px solid #e0e0e0; text-align: center; font-size: 13px; color: #555; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="clinic-header">
+        <h1>HKNET Medical Clinic</h1>
+        <p>Quality Healthcare &amp; Outpatient Services</p>
+    </div>
+
+    <h2>Book a Clinic Appointment</h2>
+    <p style="text-align: center; margin-bottom: 15px;">
+        <a href="/status/" style="color: #007bff; text-decoration: none; font-weight: bold;">Already booked? Check Appointment Status &rarr;</a>
+    </p>
+
+    {% if success %}
+        <div class="success">
+            Appointment booked successfully! We will contact you shortly.
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label>Full Name:</label>
+        <input type="text" name="patient_name" required placeholder="e.g., Chanda Mwale">
+
+        <label>Phone Number:</label>
+        <input type="text" name="patient_phone" required placeholder="e.g., 0977123456">
+
+        <label>Email (Optional):</label>
+        <input type="email" name="patient_email" placeholder="e.g., chanda@example.com">
+
+        <label>Select Doctor:</label>
+        <select name="doctor" required>
+            <option value="">-- Choose a Doctor --</option>
+            {% for doc in doctors %}
+                <option value="{{ doc.id }}">Dr. {{ doc.name }} ({{ doc.specialty }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Preferred Date:</label>
+        <input type="date" id="appointment_date name="appointment_date" required>
+
+        <label>Preferred Time (08:00-17:00):</label>
+        <input type="time" name="appointment_time" min="08:00" max="17:00" required>
+
+        <label>Reason for Visit:</label>
+        <textarea name="reason" rows="3" placeholder="Briefly describe your symptoms or reason..."></textarea>
+
+        <button type="submit">Confirm Appointment</button>
+    </form>
+
+    <div class="footer">
+        <strong>Location:</strong> Plot 123, Great North Road, Mandevu, Lusaka<br>
+        <strong>Hours:</strong> Mon – Sat: 08:00 – 17:00 | Sun: Closed<br>
+        <strong>Reception &amp; Inquiries:</strong> +260 977 000 000 | info@HKNET.co.zm
+    </div>
+</div>
+<script>
+    const dateInput = document.getElementById('appointment_date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    dateInput.addEventListener('change', function () {
+        if (!this.value) return;
+        const selectedDate = new Date(this.value + 'T00:00:00');
+        if (selectedDate.getDay() === 0) {
+            alert('Hknet Medical Clinic is closed on Sundays. Please choose Monday to Saturday.');
+            this.value = '';
+        }
+    });
+    <script>
+    const dateInput = document.getElementById('appointment_date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    dateInput.addEventListener('change', function () {
+        if (!this.value) return;
+        const selectedDate = new Date(this.value + 'T00:00:00');
+        if (selectedDate.getDay() === 0) {
+            alert('Hknet Medical Clinic is closed on Sundays. Please choose Monday to Saturday.');
+            this.value = '';
+        }
+    });
+</script>
+</body>
+</html>
