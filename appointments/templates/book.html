@@ -66,7 +66,7 @@
         </select>
 
         <label>Preferred Date:</label>
-        <input type="date" id="appointment_date name="appointment_date" required>
+        <input type="date" id="appointment_date" name="appointment_date" required>
 
         <label>Preferred Time (08:00-17:00):</label>
         <input type="time" name="appointment_time" min="08:00" max="17:00" required>
@@ -83,20 +83,8 @@
         <strong>Reception &amp; Inquiries:</strong> +260 977 000 000 | info@HKNET.co.zm
     </div>
 </div>
-<script>
-    const dateInput = document.getElementById('appointment_date');
-    const today = new Date().toISOString().split('T')[0];
-    dateInput.setAttribute('min', today);
 
-    dateInput.addEventListener('change', function () {
-        if (!this.value) return;
-        const selectedDate = new Date(this.value + 'T00:00:00');
-        if (selectedDate.getDay() === 0) {
-            alert('Hknet Medical Clinic is closed on Sundays. Please choose Monday to Saturday.');
-            this.value = '';
-        }
-    });
-    <script>
+<script>
     const dateInput = document.getElementById('appointment_date');
     const today = new Date().toISOString().split('T')[0];
     dateInput.setAttribute('min', today);
